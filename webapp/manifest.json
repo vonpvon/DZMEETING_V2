@@ -1,0 +1,128 @@
+{
+  "_version": "1.60.0",
+  "sap.app": {
+    "id": "vekptrackshp1",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata4/sap/zi_vl_vekptrkshp_srvbnd/srvd_a2x/sap/zi_cds_vekptrackship_srv/0001/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.120.23",
+      "libs": {
+        "sap.f": {},
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.ui.layout": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "vekptrackshp1.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "ui": {
+        "type": "sap.ui.model.json.JSONModel"
+      }
+    },
+   "routing": {
+  "config": {
+    "routerClass": "sap.f.routing.Router",
+    "type": "View",
+    "viewType": "XML",
+    "async": true,
+    "viewPath": "vekptrackshp1.view",
+    "controlId": "layout",
+    "controlAggregation": "beginColumnPages"
+  },
+  "routes": [
+    {
+      "name": "listPage",
+      "pattern": "",
+      "layout": "OneColumn",
+      "target": ["listPage"]
+    },
+    {
+      "name": "objectPage",
+      "pattern": "VEKP(trackingnum='{trackingnum}',delivery='{delivery}')",
+      "layout": "TwoColumnsMidExpanded",
+      "target": ["listPage", "objectPage"]
+    },
+    {
+      "name": "objectPageNoList",
+      "pattern": "VEKP(trackingnum='{trackingnum}',delivery='{delivery}')?noList",
+      "layout": "MidColumnFullScreen",
+      "target": ["objectPage"]
+    },
+    {
+      "name": "error",
+      "pattern": "Error",
+      "layout": "OneColumn",
+      "target": ["error"]
+    }
+  ],
+  "targets": {
+    "listPage": {
+      "viewName": "ListPage",
+      "viewLevel": 1
+    },
+    "objectPage": {
+      "viewName": "ObjectPage",
+      "viewLevel": 2,
+      "controlAggregation": "midColumnPages"
+    },
+    "error": {
+      "viewName": "Error",
+      "viewLevel": 1
+    }
+  }
+}
+,
+    "rootView": {
+      "viewName": "vekptrackshp1.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

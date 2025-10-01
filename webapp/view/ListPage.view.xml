@@ -1,0 +1,39 @@
+<mvc:View
+    class="sapUiSizeCompact"
+    controllerName="vekptrackshp1.controller.ListPage"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc">
+    <Page id="_IDGenPage" showHeader="false">
+        <Table
+            growing="true"
+            growingThreshold="10"
+            id="VekpTable"
+            items="{path : '/VEKP', parameters : { $count : true }}"
+            mode="SingleSelectMaster"
+            selectionChange=".onVekpSelect">
+
+            <headerToolbar>
+                <Toolbar id="_IDGenToolbar">
+                    <Title id="vekpTitle" level="H1"
+                        text="{headerContext>$count} Shipments"/>
+                </Toolbar>
+            </headerToolbar>
+
+            <columns>
+                <Column id="_IDGenColumn"><Text id="_IDGenText" text="Tracking #"/></Column>
+                <Column id="_IDGenColumn2"><Text id="_IDGenText1" text="Delivery"/></Column>
+                <Column id="_IDGenColumn3"><Text id="_IDGenText2" text="Carrier"/></Column>
+                <Column id="_IDGenColumn4"><Text id="_IDGenText3" text="Service"/></Column>
+                <Column id="_IDGenColumn5"><Text id="_IDGenText4" text="Ship Date"/></Column>
+            </columns>
+
+            <ColumnListItem id="_IDGenColumnListItem" type="Navigation">
+                <Text id="_IDGenText5" text="{trackingnum}"/>
+                <Text id="_IDGenText6" text="{delivery}"/>
+                <Text id="_IDGenText7" text="{carrier}"/>
+                <Text id="_IDGenText8" text="{service}"/>
+                <Text id="_IDGenText9" text="{shipdate}"/>
+            </ColumnListItem>
+        </Table>
+    </Page>
+</mvc:View>

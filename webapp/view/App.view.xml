@@ -1,0 +1,12 @@
+<mvc:View
+    controllerName="vekptrackshp1.controller.App"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f">
+
+    <App id="app">
+        <!-- Flexible Column Layout: this must exist and have id="layout" because your manifest uses that controlId -->
+        <f:FlexibleColumnLayout id="layout"/>
+    </App>
+</mvc:View>

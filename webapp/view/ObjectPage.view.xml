@@ -1,0 +1,112 @@
+<mvc:View
+    controllerName="vekptrackshp1.controller.ObjectPage"
+    xmlns="sap.uxap"
+    xmlns:m="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:form="sap.ui.layout.form"
+    class="sapUiSizeCompact">
+
+    <ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true">
+
+        <!-- ===== Header ===== -->
+        <headerTitle>
+            <ObjectPageDynamicHeaderTitle id="ObjectPageHeaderTitle">
+                <heading>
+                    <m:Title id="_IDGenTitle" text="Shipment {delivery}" level="H1"/>
+                </heading>
+                <actions>
+                    <m:Button id="_IDGenButton" icon="{ui>/sShowListIcon}" press=".onShowList"
+                              tooltip="{ui>/sShowListTooltip}"/>
+                    <m:Button id="_IDGenButton1" enabled="{= %{IsActiveEntity} }" icon="sap-icon://edit"
+                              press=".onEdit" text="Edit"/>
+                    <m:Button id="_IDGenButton2" enabled="{= !%{IsActiveEntity} }" icon="sap-icon://save"
+                              press=".onSave" text="Save"/>
+                    <m:Button id="_IDGenButton3" enabled="{= !%{IsActiveEntity} }" icon="sap-icon://sys-cancel-2"
+                              press=".onCancel" text="Cancel"/>
+                </actions>
+            </ObjectPageDynamicHeaderTitle>
+        </headerTitle>
+
+        <!-- ===== General Info Section ===== -->
+        <sections>
+            <ObjectPageSection id="_IDGenObjectPageSection" title="General Information">
+                <subSections>
+                    <ObjectPageSubSection id="_IDGenObjectPageSubSection">
+                        <blocks>
+                            <form:SimpleForm id="_IDGenSimpleForm" editable="true"
+                                             layout="ColumnLayout"
+                                             backgroundDesign="Transparent">
+                                <form:content>
+                                    <m:Label id="_IDGenLabel" text="Tracking Number"/>
+                                    <m:Input id="_IDGenInput" editable="false" value="{trackingnum}"/>
+
+                                    <m:Label id="_IDGenLabel1" text="Delivery"/>
+                                    <m:Input id="_IDGenInput1" editable="false" value="{delivery}"/>
+
+                                    <m:Label id="_IDGenLabel2" text="Handling Unit (VENUM)"/>
+                                    <m:Input id="_IDGenInput2" editable="{= !%{IsActiveEntity} }" value="{venum}"/>
+
+                                    <m:Label id="_IDGenLabel3" text="External ID (EXIDV)"/>
+                                    <m:Input id="_IDGenInput3" editable="{= !%{IsActiveEntity} }" value="{exidv}"/>
+
+                                    <m:Label id="_IDGenLabel4" text="Carrier"/>
+                                    <m:Input id="_IDGenInput4" editable="{= !%{IsActiveEntity} }" value="{carrier}"/>
+
+                                    <m:Label id="_IDGenLabel5" text="Service"/>
+                                    <m:Input id="_IDGenInput5" editable="{= !%{IsActiveEntity} }" value="{service}"/>
+
+                                    <m:Label id="_IDGenLabel6" text="Ship Date"/>
+                                    <m:DatePicker id="_IDGenDatePicker" editable="{= !%{IsActiveEntity} }" value="{shipdate}"/>
+                                </form:content>
+                            </form:SimpleForm>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+
+            <!-- ===== Tracking Items Section ===== -->
+            <ObjectPageSection id="_IDGenObjectPageSection1" title="Tracking Events">
+                <subSections>
+                    <ObjectPageSubSection id="_IDGenObjectPageSubSection1">
+                        <blocks>
+                            <m:Table id="TrackItems"
+                                     growing="true"
+                                     growingThreshold="10"
+                                     items="{
+                                        path : '_Items',
+                                        parameters : {
+                                            $count : true,
+                                            $orderby : 'line',
+                                            $$ownRequest : true
+                                        }
+                                     }">
+                                <m:columns>
+                                    <m:Column id="_IDGenColumn1"><m:Text id="_IDGenText11" text="Line"/></m:Column>
+                                    <m:Column id="_IDGenColumn6"><m:Text id="_IDGenText12" text="Date"/></m:Column>
+                                    <m:Column id="_IDGenColumn7"><m:Text id="_IDGenText13" text="Time"/></m:Column>
+                                    <m:Column id="_IDGenColumn8"><m:Text id="_IDGenText14" text="Status"/></m:Column>
+                                    <m:Column id="_IDGenColumn9"><m:Text id="_IDGenText15" text="City"/></m:Column>
+                                    <m:Column id="_IDGenColumn10"><m:Text id="_IDGenText16" text="State"/></m:Column>
+                                    <m:Column id="_IDGenColumn11"><m:Text id="_IDGenText17" text="Country"/></m:Column>
+                                    <m:Column id="_IDGenColumn12"><m:Text id="_IDGenText18" text="Postal Code"/></m:Column>
+                                </m:columns>
+                                <m:items>
+                                    <m:ColumnListItem id="_IDGenColumnListItem1">
+                                        <m:Text id="_IDGenText19" text="{line}"/>
+                                        <m:Text id="_IDGenText20" text="{datum}"/>
+                                        <m:Text id="_IDGenText21" text="{uzeit}"/>
+                                        <m:Text id="_IDGenText22" text="{trktext}"/>
+                                        <m:Text id="_IDGenText23" text="{ort01}"/>
+                                        <m:Text id="_IDGenText24" text="{regio}"/>
+                                        <m:Text id="_IDGenText25" text="{land1}"/>
+                                        <m:Text id="_IDGenText26" text="{pstlz}"/>
+                                    </m:ColumnListItem>
+                                </m:items>
+                            </m:Table>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+        </sections>
+    </ObjectPageLayout>
+</mvc:View>

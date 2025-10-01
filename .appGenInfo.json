@@ -1,0 +1,24 @@
+{
+  "generationParameters": {
+    "generationDate": "Thu Sep 04 2025 23:29:55 GMT+0000 (Coordinated Universal Time)",
+    "generatorPlatform": "SAP Business Application Studio",
+    "serviceType": "SAP System (ABAP On-Premise)",
+    "metadataFilename": "",
+    "serviceUrl": "http://erps42023cd.erp-is.com:8443/sap/opu/odata4/sap/zi_vl_vekptrkshp_srvbnd/srvd_a2x/sap/zi_cds_vekptrackship_srv/0001/",
+    "appName": "vekptrackshp1",
+    "appTitle": "VEKP Trackship",
+    "appDescription": "An SAP Fiori application.",
+    "appNamespace": "",
+    "ui5Theme": "sap_horizon",
+    "ui5Version": "1.120.23",
+    "enableCodeAssist": false,
+    "enableEslint": false,
+    "enableTypeScript": false,
+    "showMockDataInfo": true,
+    "generatorVersion": "1.18.6",
+    "template": "Basic V4",
+    "generatorName": "SAP Fiori Application Generator",
+    "entityRelatedConfig": [],
+    "launchText": "To launch the generated application, run the following from the generated application root folder:\n\n```\n    npm start\n```"
+  }
+}
